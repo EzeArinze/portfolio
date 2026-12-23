@@ -40,7 +40,7 @@ export function SiteHeader() {
           onClick={() => setIsOpen((current) => !current)}
           aria-expanded={isOpen}
           aria-controls="navigation-panel"
-          className="flex items-center gap-3 font-technical text-xs tracking-wider"
+          className="flex items-center justify-center gap-3 font-technical text-xs tracking-wider"
         >
           {isOpen ? "CLOSE" : "INDEX"}
 
