@@ -1,3 +1,9 @@
-export default async function Home() {
-  return <section>Hello Wrld</section>;
+import HomePage from "./-components/home";
+
+export default function Home() {
+  return (
+    <>
+      <HomePage />
+    </>
+  );
 }
