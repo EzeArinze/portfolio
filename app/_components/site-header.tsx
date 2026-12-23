@@ -1,28 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavigationPanel } from "./navigation-panel";
 
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   function closeMenu() {
     setIsOpen(false);
   }
 
   useEffect(() => {
+    if (!isOpen) return;
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsOpen(false);
       }
     }
 
+    function handlePointerDown(event: PointerEvent) {
+      const target = event.target as Element;
+
+      // The button toggles the menu itself, so it doesn't count as "outside".
+      if (buttonRef.current?.contains(target)) return;
+      if (target.closest("#navigation-panel")) return;
+
+      setIsOpen(false);
+    }
+
     window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
     };
-  }, []);
+  }, [isOpen]);
 
   return (
     <header className="relative z-50 mx-auto flex max-w-360 items-center justify-between border-b border-border py-7">
@@ -36,6 +51,7 @@ export function SiteHeader() {
         </span>
 
         <button
+          ref={buttonRef}
           type="button"
           onClick={() => setIsOpen((current) => !current)}
           aria-expanded={isOpen}

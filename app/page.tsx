@@ -1,6 +1,6 @@
-import { Cover } from "./-components/cover";
-import { SelectedWorks } from "./-components/selected-work";
-import { SiteHeader } from "./-components/site-header";
+import { Cover } from "./_components/cover";
+import { SelectedWorks } from "./_components/selected-work";
+import { SiteHeader } from "./_components/site-header";
 
 export default function Home() {
   return (

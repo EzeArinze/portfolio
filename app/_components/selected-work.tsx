@@ -23,7 +23,7 @@ const projects = [
 
 function LinkVaultPreview() {
   return (
-    <div className="relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-[#DED6C7] p-5 sm:p-8">
+    <div className="relative flex min-h-80 flex-col justify-between gap-6 overflow-hidden bg-[#DED6C7] p-5 sm:aspect-16/10 sm:min-h-0 sm:p-8">
       <div className="flex items-center justify-between">
         <span className="font-editorial text-2xl text-[#292720]">LV.</span>
         <span className="font-technical text-[9px] tracking-widest text-[#746B5D]">
@@ -58,7 +58,7 @@ function LinkVaultPreview() {
 
 function SocialPublishingPreview() {
   return (
-    <div className="relative flex aspect-[16/10] flex-col overflow-hidden bg-[#E3DDD2] p-5 sm:p-8">
+    <div className="relative flex min-h-80 flex-col gap-4 overflow-hidden bg-[#E3DDD2] p-5 sm:aspect-16/10 sm:min-h-0 sm:gap-0 sm:p-8">
       <div className="flex items-center justify-between border-b border-[#C3B9A8] pb-4">
         <span className="font-editorial text-2xl text-[#292720]">studio.</span>
         <span className="font-technical text-[9px] text-[#746B5D]">
@@ -120,7 +120,7 @@ export function SelectedWorks() {
   return (
     <section
       id="works"
-      className="mx-auto max-w-[1440px] border-t border-border px-0 py-24 sm:py-32"
+      className="mx-auto max-w-360 border-t border-border px-0 py-24 sm:py-32"
     >
       {/* SECTION INTRODUCTION */}
       <div className="mb-20 grid gap-8 lg:grid-cols-12">
