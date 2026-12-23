@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+
 import "./globals.css";
+import { MotionProvider } from "./-components/motion-provider";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -24,13 +26,18 @@ export const metadata: Metadata = {
     "An independent software engineer documenting work, ideas and experiments.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="en"
-      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
-    >
-      <body>{children}</body>
+    <html lang="en">
+      <body
+        className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      >
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }
