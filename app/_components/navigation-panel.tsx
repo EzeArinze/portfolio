@@ -9,7 +9,7 @@ const navigation = [
   { number: "01", label: "Selected works", href: "/#works" },
   { number: "02", label: "About the author", href: "/about" },
   { number: "03", label: "Technical index", href: "/technical-index" },
-  { number: "04", label: "Correspondence", href: "/#contact" },
+  { number: "04", label: "Correspondence", href: "/contact" },
 ];
 
 type NavigationPanelProps = {
