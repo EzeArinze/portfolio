@@ -1,14 +1,12 @@
 import { Cover } from "./_components/cover";
+import { PageSheet } from "./_components/page-sheet";
 import { SelectedWorks } from "./_components/selected-work";
-import { SiteHeader } from "./_components/site-header";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-hidden px-6 sm:px-10 lg:px-16">
-      <SiteHeader />
+    <PageSheet>
       <Cover />
-
       <SelectedWorks />
-    </main>
+    </PageSheet>
   );
 }

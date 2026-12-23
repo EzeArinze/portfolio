@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 
 import "./globals.css";
 import { MotionProvider } from "./_components/motion-provider";
+import { SiteHeader } from "./_components/site-header";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -32,11 +33,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body
         className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
       >
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <div className="px-6 sm:px-10 lg:px-16">
+            <SiteHeader />
+          </div>
+
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

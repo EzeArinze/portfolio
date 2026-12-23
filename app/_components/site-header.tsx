@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { NavigationPanel } from "./navigation-panel";
 
@@ -40,10 +41,12 @@ export function SiteHeader() {
   }, [isOpen]);
 
   return (
-    <header className="relative z-50 mx-auto flex max-w-360 items-center justify-between border-b border-border py-7">
-      <a href="/" aria-label="Eze Arinze home">
+    <header
+      style={{ viewTransitionName: "site-header" }}
+      className="relative z-50 mx-auto flex max-w-360 items-center justify-between border-b border-border py-7">
+      <Link href="/" transitionTypes={["nav-back"]} aria-label="Eze Arinze home">
         <span className="font-editorial text-3xl">EA.</span>
-      </a>
+      </Link>
 
       <div className="flex items-center gap-8">
         <span className="hidden font-technical text-[10px] tracking-wider text-ink-muted sm:block">

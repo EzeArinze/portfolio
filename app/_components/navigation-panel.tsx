@@ -1,12 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
 
 const navigation = [
-  { number: "01", label: "Selected works", href: "#works" },
-  { number: "02", label: "About the author", href: "#about" },
-  { number: "03", label: "Technical index", href: "#index" },
-  { number: "04", label: "Correspondence", href: "#contact" },
+  { number: "01", label: "Selected works", href: "/#works", direction: "nav-back" },
+  { number: "02", label: "About the author", href: "/about", direction: "nav-forward" },
+  { number: "03", label: "Technical index", href: "/#index", direction: "nav-back" },
+  { number: "04", label: "Correspondence", href: "/#contact", direction: "nav-back" },
 ];
 
 type NavigationPanelProps = {
@@ -47,9 +48,10 @@ export function NavigationPanel({ isOpen, onClose }: NavigationPanelProps) {
 
           <div>
             {navigation.map((item) => (
-              <a
+              <Link
                 key={item.number}
                 href={item.href}
+                transitionTypes={[item.direction]}
                 onClick={onClose}
                 className="group flex items-center justify-between border-t border-border py-4"
               >
@@ -66,7 +68,7 @@ export function NavigationPanel({ isOpen, onClose }: NavigationPanelProps) {
                 <span className="text-ink-muted transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
                   ↗
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
         </motion.nav>

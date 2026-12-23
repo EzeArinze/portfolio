@@ -124,3 +124,86 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ========================================
+   07. SHEET TURN (page transitions)
+======================================== */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* The header stays put while pages move beneath it. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Forward: the new sheet slides over the old one. */
+::view-transition-group(.sheet-on),
+::view-transition-group(.sheet-off) {
+  z-index: 2;
+}
+
+::view-transition-new(.sheet-on) {
+  animation: sheet-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow: -18px 0 40px rgb(41 39 32 / 0.14);
+}
+
+/* Back: the top sheet slides away again. */
+::view-transition-old(.sheet-off) {
+  animation: sheet-out 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow: -18px 0 40px rgb(41 39 32 / 0.14);
+}
+
+/* The sheet underneath holds still and shades slightly. */
+::view-transition-old(.sheet-under) {
+  animation: sheet-shade 520ms ease both;
+}
+
+::view-transition-new(.sheet-under) {
+  animation: sheet-shade 520ms ease reverse both;
+}
+
+@keyframes sheet-in {
+  from {
+    translate: 100vw 0;
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    translate: 100vw 0;
+  }
+}
+
+@keyframes sheet-shade {
+  to {
+    filter: brightness(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  ::view-transition-old(*) {
+    display: none;
+  }
+}
