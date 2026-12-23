@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { CopyEmail } from "../_components/copy-email";
+import { CopyButton } from "../_components/copy-button";
 import { Folio } from "../_components/folio";
 import { PageSheet } from "../_components/page-sheet";
 import { PageTurner } from "../_components/page-turner";
@@ -44,7 +44,7 @@ export default function ContactPage() {
             >
               {email}
             </a>
-            <CopyEmail email={email} />
+            <CopyButton value={email} label="COPY ADDRESS" />
           </div>
         </div>
 
