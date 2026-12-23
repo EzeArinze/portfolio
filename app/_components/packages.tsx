@@ -1,7 +1,12 @@
+import { getLatestVersion } from "../_lib/npm";
 import { packages } from "../_lib/packages";
 import { CopyButton } from "./copy-button";
 
-export function Packages() {
+export async function Packages() {
+  const versions = await Promise.all(
+    packages.map((pkg) => getLatestVersion(pkg.name)),
+  );
+
   return (
     <div className="mb-32">
       <p className="border-b border-ink pb-4 font-technical text-[10px] tracking-[0.18em] text-ink-muted">
@@ -16,7 +21,8 @@ export function Packages() {
         >
           <div className="min-w-0 lg:col-span-5">
             <p className="mb-4 font-technical text-[10px] tracking-wider text-ink-muted">
-              PKG. {String(index + 1).padStart(2, "0")} / v{pkg.version}
+              PKG. {String(index + 1).padStart(2, "0")}
+              {versions[index] && ` / v${versions[index]}`}
             </p>
             <h3 className="font-editorial text-5xl leading-none text-ink">
               {pkg.name}
@@ -31,20 +37,10 @@ export function Packages() {
             </div>
 
             <div className="mt-8 flex gap-6 font-technical text-[10px] tracking-wider">
-              <a
-                href={pkg.npm}
-                target="_blank"
-                rel="noreferrer"
-                className="underline underline-offset-4"
-              >
+              <a href={pkg.npm} target="_blank" rel="noreferrer" className="underline underline-offset-4">
                 NPM ↗
               </a>
-              <a
-                href={pkg.source}
-                target="_blank"
-                rel="noreferrer"
-                className="underline underline-offset-4"
-              >
+              <a href={pkg.source} target="_blank" rel="noreferrer" className="underline underline-offset-4">
                 SOURCE ↗
               </a>
             </div>

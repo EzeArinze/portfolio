@@ -2,7 +2,6 @@ export const packages = [
   {
     id: "next-serverfn",
     name: "next-serverfn",
-    version: "0.2.0",
     summary:
       "Type-safe, validated server functions for Next.js. Pass a schema and write plain business logic.",
     install: "npm install next-serverfn",
@@ -22,7 +21,6 @@ export const packages = [
   {
     id: "react-uplink",
     name: "react-uplink",
-    version: "0.1.0",
     summary:
       "An SSR-safe React hook that checks whether your app can really reach the network, not just what navigator.onLine says.",
     install: "npm install react-uplink",

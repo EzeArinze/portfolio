@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useLayoutEffect, useState } from "react";
 
 const entrance = {
   hidden: {
@@ -18,15 +19,22 @@ const entrance = {
 } as const;
 
 export function Cover() {
+  // Next.js keeps this page alive (hidden) when you leave it, and Motion would
+  // replay the entrance on return. The cleanup runs on leaving, so we switch it off.
+  const [hasLeft, setHasLeft] = useState(false);
+  useLayoutEffect(() => () => setHasLeft(true), []);
+
   return (
-    <section className="mx-auto flex min-h-[calc(100svh-89px)] max-w-360 flex-col justify-between pb-8 pt-20 sm:pt-28 lg:pt-32">
+    <section
+      key={hasLeft ? "returned" : "first-visit"}
+      className="mx-auto flex min-h-[calc(100svh-89px)] max-w-360 flex-col justify-between pb-8 pt-20 sm:pt-28 lg:pt-32">
       {/* MAIN COMPOSITION */}
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         {/* NAME */}
         <div className="lg:col-span-8">
           <motion.p
             variants={entrance}
-            initial="hidden"
+            initial={hasLeft ? false : "hidden"}
             animate="visible"
             className="mb-8 font-technical text-[10px] tracking-[0.18em] text-ink-muted sm:text-xs"
           >
@@ -49,20 +57,20 @@ export function Cover() {
                 },
               },
             }}
-            initial="hidden"
+            initial={hasLeft ? false : "hidden"}
             animate="visible"
             className="font-editorial text-[clamp(5.5rem,14vw,13rem)] leading-[0.76] tracking-[-0.055em] text-ink"
           >
             Eze
             <br />
-            Arinze<span className="text-ink-light">.</span>
+            Arinze<span className="text-ink-faint">.</span>
           </motion.h1>
         </div>
 
         {/* DESCRIPTION */}
         <motion.aside
           variants={entrance}
-          initial="hidden"
+          initial={hasLeft ? false : "hidden"}
           animate="visible"
           transition={{ delay: 0.35 }}
           className="flex flex-col justify-end lg:col-span-4 lg:pb-3"
@@ -82,7 +90,7 @@ export function Cover() {
 
       {/* PUBLICATION FOOTER */}
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={hasLeft ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.6 }}
         className="mt-24"

@@ -18,6 +18,7 @@ export function SiteHeader() {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsOpen(false);
+        buttonRef.current?.focus();
       }
     }
 
@@ -61,7 +62,7 @@ export function SiteHeader() {
           aria-controls="navigation-panel"
           className="flex items-center justify-center gap-3 font-technical text-xs tracking-wider"
         >
-          {isOpen ? "CLOSE" : "INDEX"}
+          {isOpen ? "CLOSE" : "CONTENTS"}
 
           <span className="text-lg" aria-hidden="true">
             {isOpen ? "×" : "+"}

@@ -13,6 +13,8 @@ const sources = {
   linkVault: { label: "LinkVault", href: "/#linkvault" },
   social: { label: "Social Publishing", href: "/#social-publishing" },
   site: { label: "This site", href: "/" },
+  serverFn: { label: "next-serverfn", href: "/#next-serverfn" },
+  uplink: { label: "react-uplink", href: "/#react-uplink" },
 };
 
 type Source = keyof typeof sources;
@@ -28,21 +30,26 @@ const entries: [term: string, ...seenIn: Source[]][] = [
   ["JSON decoding", "linkVault"],
   ["Maps", "linkVault"],
   ["Media management", "social"],
+  ["Middleware", "serverFn"],
   ["Motion", "site"],
-  ["Next.js", "site"],
+  ["Network detection", "uplink"],
+  ["Next.js", "serverFn", "site"],
   ["Platform integrations", "social"],
   ["Pointers", "linkVault"],
   ["Post lifecycle", "social"],
-  ["React", "social", "site"],
+  ["React", "social", "uplink", "site"],
+  ["React hooks", "uplink"],
   ["Redirects", "linkVault"],
   ["Scheduled publishing", "social"],
+  ["Schema validation", "serverFn"],
+  ["Server functions", "serverFn"],
   ["Status codes", "linkVault"],
   ["Structs and methods", "linkVault"],
   ["Tailwind CSS", "site"],
   ["TanStack Start", "social"],
   ["Tigris storage", "social"],
   ["Trigger.dev", "social"],
-  ["TypeScript", "site"],
+  ["TypeScript", "serverFn", "uplink", "site"],
   ["Visit tracking", "linkVault"],
 ];
 

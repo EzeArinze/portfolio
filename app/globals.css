@@ -13,8 +13,9 @@
   --paper-aged: #d8cdbb;
 
   --ink: #292720;
-  --ink-muted: #746b5d;
-  --ink-light: #918777;
+  --ink-muted: #625a4e;
+  --ink-light: #716859;
+  --ink-faint: #918777; /* decoration only, too light for text */
 
   --border: #c9c0b1;
 
@@ -32,6 +33,7 @@
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-ink-light: var(--ink-light);
+  --color-ink-faint: var(--ink-faint);
 
   --color-border: var(--border);
 
@@ -159,23 +161,23 @@ a {
 }
 
 ::view-transition-new(.sheet-on) {
-  animation: sheet-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sheet-in 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
   box-shadow: -18px 0 40px rgb(41 39 32 / 0.14);
 }
 
 /* Back: the top sheet slides away again. */
 ::view-transition-old(.sheet-off) {
-  animation: sheet-out 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sheet-out 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
   box-shadow: -18px 0 40px rgb(41 39 32 / 0.14);
 }
 
 /* The sheet underneath holds still and shades slightly. */
 ::view-transition-old(.sheet-under) {
-  animation: sheet-shade 520ms ease both;
+  animation: sheet-shade 450ms ease both;
 }
 
 ::view-transition-new(.sheet-under) {
-  animation: sheet-shade 520ms ease reverse both;
+  animation: sheet-shade 450ms ease reverse both;
 }
 
 @keyframes sheet-in {
