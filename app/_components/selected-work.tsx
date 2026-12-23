@@ -208,17 +208,6 @@ export function SelectedWorks() {
           </article>
         ))}
       </div>
-
-      {/* SECTION FOOTER */}
-      <div className="mt-24 flex justify-between border-t border-border pt-6">
-        <span className="font-technical text-[10px] text-ink-light">
-          END OF CHAPTER 01
-        </span>
-
-        <span className="font-technical text-[10px] text-ink-light">
-          MORE TO COME
-        </span>
-      </div>
     </section>
   );
 }

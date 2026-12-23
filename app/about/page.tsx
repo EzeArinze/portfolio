@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 
 import { Folio } from "../_components/folio";
 import { PageSheet } from "../_components/page-sheet";
+import { PageTurner } from "../_components/page-turner";
 
 export const metadata: Metadata = {
   title: "About the Author — Eze Arinze",
 };
 
+// First draft: edit freely.
 const paragraphs = [
   "I’m Eze Arinze, a software engineer based in Lagos, Nigeria. I design and build for the web, and I care about both halves of that: how something feels to use, and how it holds together underneath.",
   // TODO: invented stand-in. Replace with how you really got started before publishing.
@@ -36,12 +38,11 @@ export default function AboutPage() {
           </div>
 
           <aside className="self-start border-t border-ink pt-4 text-xs leading-6 text-ink-muted lg:col-span-2 lg:col-start-11">
-            Why paper? I didn’t want a portfolio that looked like everyone
-            else’s. and a minimal, text-based design felt like the right way to
-            show my work without getting in the way.
+            Why paper? I didn’t want a portfolio that looked like everyone else’s.
           </aside>
         </div>
       </div>
+      <PageTurner current="/about" />
     </PageSheet>
   );
 }

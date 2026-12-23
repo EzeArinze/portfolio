@@ -2,12 +2,14 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { turnDirection } from "../_lib/pages";
 
 const navigation = [
-  { number: "01", label: "Selected works", href: "/#works", direction: "nav-back" },
-  { number: "02", label: "About the author", href: "/about", direction: "nav-forward" },
-  { number: "03", label: "Technical index", href: "/#index", direction: "nav-back" },
-  { number: "04", label: "Correspondence", href: "/#contact", direction: "nav-back" },
+  { number: "01", label: "Selected works", href: "/#works" },
+  { number: "02", label: "About the author", href: "/about" },
+  { number: "03", label: "Technical index", href: "/technical-index" },
+  { number: "04", label: "Correspondence", href: "/#contact" },
 ];
 
 type NavigationPanelProps = {
@@ -17,6 +19,8 @@ type NavigationPanelProps = {
 
 export function NavigationPanel({ isOpen, onClose }: NavigationPanelProps) {
   const shouldReduceMotion = useReducedMotion();
+  // A future dynamic route ([slug]) will need <Suspense> around this with cacheComponents.
+  const pathname = usePathname();
 
   const transition = {
     duration: shouldReduceMotion ? 0 : 0.35,
@@ -51,7 +55,7 @@ export function NavigationPanel({ isOpen, onClose }: NavigationPanelProps) {
               <Link
                 key={item.number}
                 href={item.href}
-                transitionTypes={[item.direction]}
+                transitionTypes={[turnDirection(pathname, item.href)]}
                 onClick={onClose}
                 className="group flex items-center justify-between border-t border-border py-4"
               >
