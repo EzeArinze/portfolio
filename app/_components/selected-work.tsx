@@ -25,32 +25,30 @@ const projects = [
 
 function LinkVaultPreview() {
   return (
-    <div className="relative flex min-h-80 flex-col justify-between gap-6 overflow-hidden bg-[#DED6C7] p-5 sm:aspect-16/10 sm:min-h-0 sm:p-8">
+    <div className="relative flex min-h-80 flex-col justify-between gap-6 overflow-hidden bg-paper-dark p-5 sm:aspect-16/10 sm:min-h-0 sm:p-8">
       <div className="flex items-center justify-between">
-        <span className="font-editorial text-2xl text-[#292720]">LV.</span>
-        <span className="font-technical text-[9px] tracking-widest text-[#625A4E]">
+        <span className="font-editorial text-2xl text-ink">LV.</span>
+        <span className="font-technical text-[9px] tracking-widest text-ink-muted">
           LINK MANAGEMENT / 001
         </span>
       </div>
 
       <div className="mx-auto w-full max-w-sm">
-        <p className="mb-4 font-technical text-[9px] tracking-widest text-[#625A4E]">
+        <p className="mb-4 font-technical text-[9px] tracking-widest text-ink-muted">
           YOUR SHORTENED LINK
         </p>
 
-        <div className="flex items-center justify-between border border-[#AFA594] bg-[#F1EDE3] p-4">
-          <span className="font-technical text-xs text-[#292720]">
-            lv.to/go123
-          </span>
-          <span className="text-sm text-[#625A4E]">↗</span>
+        <div className="flex items-center justify-between border border-border bg-paper p-4">
+          <span className="font-technical text-xs text-ink">lv.to/go123</span>
+          <span className="text-sm text-ink-muted">↗</span>
         </div>
 
-        <p className="mt-3 text-center font-editorial text-2xl text-[#514B41]">
+        <p className="mt-3 text-center font-editorial text-2xl text-ink-muted">
           Less URL. More simplicity.
         </p>
       </div>
 
-      <div className="flex justify-between font-technical text-[9px] tracking-widest text-[#625A4E]">
+      <div className="flex justify-between font-technical text-[9px] tracking-widest text-ink-muted">
         <span>BACKEND ENGINEERING</span>
         <span>GO / HTTP</span>
       </div>
@@ -60,24 +58,24 @@ function LinkVaultPreview() {
 
 function SocialPublishingPreview() {
   return (
-    <div className="relative flex min-h-80 flex-col gap-4 overflow-hidden bg-[#E3DDD2] p-5 sm:aspect-16/10 sm:min-h-0 sm:gap-0 sm:p-8">
-      <div className="flex items-center justify-between border-b border-[#C3B9A8] pb-4">
-        <span className="font-editorial text-2xl text-[#292720]">studio.</span>
-        <span className="font-technical text-[9px] text-[#625A4E]">
+    <div className="relative flex min-h-80 flex-col gap-4 overflow-hidden bg-paper-dark p-5 sm:aspect-16/10 sm:min-h-0 sm:gap-0 sm:p-8">
+      <div className="flex items-center justify-between border-b border-border pb-4">
+        <span className="font-editorial text-2xl text-ink">studio.</span>
+        <span className="font-technical text-[9px] text-ink-muted">
           CONTENT WORKSPACE
         </span>
       </div>
 
       <div className="grid flex-1 grid-cols-[0.8fr_2fr] gap-4 pt-5">
-        <div className="border-r border-[#C3B9A8] pr-3">
-          <p className="mb-4 font-technical text-[9px] text-[#625A4E]">
+        <div className="border-r border-border pr-3">
+          <p className="mb-4 font-technical text-[9px] text-ink-muted">
             WORKSPACE
           </p>
           {["Overview", "Calendar", "Posts"].map((item, i) => (
             <div
               key={item}
               className={`mb-3 text-[10px] ${
-                i === 1 ? "text-[#292720]" : "text-[#625A4E]"
+                i === 1 ? "text-ink" : "text-ink-muted"
               }`}
             >
               {item}
@@ -86,7 +84,7 @@ function SocialPublishingPreview() {
         </div>
 
         <div>
-          <p className="font-technical text-[9px] tracking-widest text-[#625A4E]">
+          <p className="font-technical text-[9px] tracking-widest text-ink-muted">
             SCHEDULED CONTENT
           </p>
 
@@ -98,19 +96,19 @@ function SocialPublishingPreview() {
             ].map(([day, title]) => (
               <div
                 key={day}
-                className="flex items-center gap-3 border-b border-[#C3B9A8] pb-3"
+                className="flex items-center gap-3 border-b border-border pb-3"
               >
-                <span className="font-technical text-[9px] text-[#625A4E]">
+                <span className="font-technical text-[9px] text-ink-muted">
                   {day}
                 </span>
-                <span className="text-[10px] text-[#514B41]">{title}</span>
+                <span className="text-[10px] text-ink-muted">{title}</span>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="flex justify-between font-technical text-[9px] tracking-widest text-[#625A4E]">
+      <div className="flex justify-between font-technical text-[9px] tracking-widest text-ink-muted">
         <span>WORKFLOW ENGINEERING</span>
         <span>002 / 2026</span>
       </div>
