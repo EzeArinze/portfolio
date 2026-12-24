@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { NavigationPanel } from "./navigation-panel";
@@ -44,8 +45,13 @@ export function SiteHeader() {
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
-      className="relative z-50 mx-auto flex max-w-360 items-center justify-between border-b border-border py-7">
-      <Link href="/" transitionTypes={["nav-back"]} aria-label="Eze Arinze home">
+      className="relative z-50 mx-auto flex max-w-360 items-center justify-between border-b border-border py-7"
+    >
+      <Link
+        href="/"
+        transitionTypes={["nav-back"]}
+        aria-label="Eze Arinze home"
+      >
         <span className="font-editorial text-3xl">EA.</span>
       </Link>
 
@@ -64,9 +70,11 @@ export function SiteHeader() {
         >
           {isOpen ? "CLOSE" : "CONTENTS"}
 
-          <span className="text-lg" aria-hidden="true">
-            {isOpen ? "×" : "+"}
-          </span>
+          {isOpen ? (
+            <X className="size-4" strokeWidth={1.5} />
+          ) : (
+            <Plus className="size-4" strokeWidth={1.5} />
+          )}
         </button>
       </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowDown } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
@@ -20,8 +21,6 @@ const entrance = {
 } as const;
 
 export function Cover() {
-  // Next.js keeps this page alive (hidden) when you leave it, and Motion would
-  // replay the entrance on return. The cleanup runs on leaving, so we switch it off.
   const [hasLeft, setHasLeft] = useState(false);
   useLayoutEffect(() => () => setHasLeft(true), []);
 
@@ -97,7 +96,7 @@ export function Cover() {
         transition={{ duration: 0.8, delay: 0.6 }}
         className="mt-24"
       >
-        <div className="flex flex-col justify-between gap-4  py-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 py-5 sm:flex-row sm:items-center">
           <div>
             <p className="font-technical text-[10px] tracking-wider text-ink-muted">
               CURRENTLY BASED IN
@@ -126,7 +125,7 @@ export function Cover() {
           >
             EXPLORE THE ARCHIVE
             <span className="transition-transform duration-300 group-hover:translate-y-1">
-              ↓
+              <ArrowDown className="size-3.5" strokeWidth={1.5} />
             </span>
           </Link>
 
