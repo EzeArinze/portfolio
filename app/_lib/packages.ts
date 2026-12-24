@@ -1,6 +1,7 @@
 export const packages = [
   {
     id: "next-serverfn",
+    caseStudy: "/works/next-serverfn",
     name: "next-serverfn",
     summary:
       "Type-safe, validated server functions for Next.js. Pass a schema and write plain business logic.",
@@ -20,6 +21,7 @@ export const packages = [
   },
   {
     id: "react-uplink",
+    caseStudy: "/works/react-uplink",
     name: "react-uplink",
     summary:
       "An SSR-safe React hook that checks whether your app can really reach the network, not just what navigator.onLine says.",

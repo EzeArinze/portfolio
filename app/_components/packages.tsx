@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { getLatestVersion } from "../_lib/npm";
 import { packages } from "../_lib/packages";
@@ -18,7 +19,7 @@ export async function Packages() {
         <article
           key={pkg.id}
           id={pkg.id}
-          className="grid gap-8 py-12 lg:grid-cols-12"
+          className="grid gap-8 border-b border-border py-12 lg:grid-cols-12"
         >
           <div className="min-w-0 lg:col-span-5">
             <p className="mb-4 font-technical text-[10px] tracking-wider text-ink-muted">
@@ -38,22 +39,34 @@ export async function Packages() {
             </div>
 
             <div className="mt-8 flex gap-6 font-technical text-[10px] tracking-wider">
-              <Link
+              {pkg.caseStudy && (
+                <Link
+                  href={pkg.caseStudy}
+                  transitionTypes={["nav-forward"]}
+                  className="inline-flex items-center gap-1 underline underline-offset-4"
+                >
+                  CASE STUDY
+                  <ArrowRight className="size-3" strokeWidth={1.5} />
+                </Link>
+              )}
+              <a
                 href={pkg.npm}
                 target="_blank"
                 rel="noreferrer"
-                className="underline underline-offset-4"
+                className="inline-flex items-center gap-1 underline underline-offset-4"
               >
-                NPM ↗
-              </Link>
-              <Link
+                NPM
+                <ArrowUpRight className="size-3" strokeWidth={1.5} />
+              </a>
+              <a
                 href={pkg.source}
                 target="_blank"
                 rel="noreferrer"
-                className="underline underline-offset-4"
+                className="inline-flex items-center gap-1 underline underline-offset-4"
               >
-                SOURCE ↗
-              </Link>
+                SOURCE
+                <ArrowUpRight className="size-3" strokeWidth={1.5} />
+              </a>
             </div>
           </div>
 
