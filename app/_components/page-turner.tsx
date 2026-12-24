@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { pages } from "../_lib/pages";
@@ -15,8 +16,9 @@ export function PageTurner({ current }: { current: (typeof pages)[number]["href"
     >
       {previous && (
         <Link href={previous.href} transitionTypes={["nav-back"]} className="group">
-          <span className="font-technical text-[10px] tracking-wider text-ink-muted">
-            ← PREVIOUS
+          <span className="flex items-center gap-2 font-technical text-[10px] tracking-wider text-ink-muted">
+            <ArrowLeft className="size-3" strokeWidth={1.5} />
+            PREVIOUS
           </span>
           <span className="mt-2 block font-editorial text-3xl group-hover:underline sm:text-4xl">
             {previous.title}
@@ -30,8 +32,9 @@ export function PageTurner({ current }: { current: (typeof pages)[number]["href"
           transitionTypes={[nextIsCover ? "nav-back" : "nav-forward"]}
           className="group ml-auto text-right"
         >
-          <span className="font-technical text-[10px] tracking-wider text-ink-muted">
-            {nextIsCover ? "CLOSE THE BOOK" : "NEXT PAGE"} →
+          <span className="flex items-center justify-end gap-2 font-technical text-[10px] tracking-wider text-ink-muted">
+            {nextIsCover ? "CLOSE THE BOOK" : "NEXT PAGE"}
+            <ArrowRight className="size-3" strokeWidth={1.5} />
           </span>
           <span className="mt-2 block font-editorial text-3xl group-hover:underline sm:text-4xl">
             {next.title}

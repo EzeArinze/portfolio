@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 
 import { CopyButton } from "../_components/copy-button";
@@ -57,16 +58,14 @@ export default function ContactPage() {
                 rel="noreferrer"
                 className="group flex items-center justify-between gap-4 py-8"
               >
-                <span className="font-editorial text-3xl sm:text-4xl">
-                  {link.name}
-                </span>
+                <span className="font-editorial text-3xl sm:text-4xl">{link.name}</span>
                 <span className="flex items-center gap-4 font-technical text-[10px] text-ink-muted">
                   {link.handle}
                   <span
                     aria-hidden="true"
                     className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"
                   >
-                    ↗
+                    <ArrowUpRight className="size-4" strokeWidth={1.5} />
                   </span>
                 </span>
               </a>

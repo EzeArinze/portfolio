@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -70,7 +71,7 @@ export function NavigationPanel({ isOpen, onClose }: NavigationPanelProps) {
                 </span>
 
                 <span className="text-ink-muted transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
-                  ↗
+                  <ArrowUpRight className="size-4" strokeWidth={1.5} />
                 </span>
               </Link>
             ))}
