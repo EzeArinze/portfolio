@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
 
 const entrance = {
@@ -27,7 +28,8 @@ export function Cover() {
   return (
     <section
       key={hasLeft ? "returned" : "first-visit"}
-      className="mx-auto flex min-h-[calc(100svh-89px)] max-w-360 flex-col justify-between pb-8 pt-20 sm:pt-28 lg:pt-32">
+      className="mx-auto flex min-h-[calc(100svh-89px)] max-w-360 flex-col justify-between pb-8 pt-20 sm:pt-28 lg:pt-32"
+    >
       {/* MAIN COMPOSITION */}
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         {/* NAME */}
@@ -95,7 +97,7 @@ export function Cover() {
         transition={{ duration: 0.8, delay: 0.6 }}
         className="mt-24"
       >
-        <div className="flex flex-col justify-between gap-4 border-y border-border py-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4  py-5 sm:flex-row sm:items-center">
           <div>
             <p className="font-technical text-[10px] tracking-wider text-ink-muted">
               CURRENTLY BASED IN
@@ -118,7 +120,7 @@ export function Cover() {
             EA — VOL. 001
           </span>
 
-          <a
+          <Link
             href="#works"
             className="group flex items-center gap-3 font-technical text-[10px] tracking-wider text-ink-muted"
           >
@@ -126,7 +128,7 @@ export function Cover() {
             <span className="transition-transform duration-300 group-hover:translate-y-1">
               ↓
             </span>
-          </a>
+          </Link>
 
           <span className="font-technical text-[10px] text-ink-light">
             2026

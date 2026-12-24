@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getLatestVersion } from "../_lib/npm";
 import { packages } from "../_lib/packages";
 import { CopyButton } from "./copy-button";
@@ -17,7 +18,7 @@ export async function Packages() {
         <article
           key={pkg.id}
           id={pkg.id}
-          className="grid gap-8 border-b border-border py-12 lg:grid-cols-12"
+          className="grid gap-8 py-12 lg:grid-cols-12"
         >
           <div className="min-w-0 lg:col-span-5">
             <p className="mb-4 font-technical text-[10px] tracking-wider text-ink-muted">
@@ -37,12 +38,22 @@ export async function Packages() {
             </div>
 
             <div className="mt-8 flex gap-6 font-technical text-[10px] tracking-wider">
-              <a href={pkg.npm} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+              <Link
+                href={pkg.npm}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-4"
+              >
                 NPM ↗
-              </a>
-              <a href={pkg.source} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+              </Link>
+              <Link
+                href={pkg.source}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-4"
+              >
                 SOURCE ↗
-              </a>
+              </Link>
             </div>
           </div>
 
