@@ -40,9 +40,7 @@ function LinkVaultPreview() {
         </p>
 
         <div className="flex items-center justify-between border border-border bg-paper p-4">
-          <span className="font-technical text-xs text-ink">
-            lv.to/go123
-          </span>
+          <span className="font-technical text-xs text-ink">lv.to/go123</span>
           <ArrowUpRight className="size-4 text-ink-muted" strokeWidth={1.5} />
         </div>
 
@@ -197,9 +195,8 @@ export function SelectedWorks() {
               </div>
 
               <div className="mt-auto pt-10">
-                <span className="inline-flex items-center gap-3 font-technical text-[10px] tracking-wider text-ink-muted transition-transform duration-300 group-hover:translate-x-1">
-                  PROJECT DETAILS
-                  <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
+                <span className="font-technical text-[10px] tracking-wider text-ink-muted">
+                  CASE STUDY IN PREPARATION
                 </span>
               </div>
             </div>
